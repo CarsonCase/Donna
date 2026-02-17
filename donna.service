@@ -1,0 +1,13 @@
+[Unit]
+Description=Donna AI Assistant
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/donna
+ExecStart=/opt/donna/donna
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

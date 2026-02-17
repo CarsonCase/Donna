@@ -1,0 +1,30 @@
+#!/bin/bash
+# donna-push: Helper script for push modules to insert data into Donna's SQLite DB.
+# Usage: donna-push <module_name> <data>
+#
+# Example:
+#   donna-push rss-watcher "New article: Title here - https://example.com/article"
+
+set -euo pipefail
+
+if [ $# -lt 2 ]; then
+    echo "Usage: donna-push <module_name> <data>" >&2
+    exit 1
+fi
+
+MODULE_NAME="$1"
+shift
+DATA="$*"
+
+# Find the database - check DONNA_DATA_DIR env var, then default locations
+DB_PATH="${DONNA_DATA_DIR:-data}/donna.db"
+
+if [ ! -f "$DB_PATH" ]; then
+    echo "Error: Database not found at $DB_PATH" >&2
+    echo "Set DONNA_DATA_DIR to point to the data directory." >&2
+    exit 1
+fi
+
+sqlite3 "$DB_PATH" "INSERT INTO module_data (module_name, timestamp, data) VALUES ('$MODULE_NAME', datetime('now'), '$DATA');"
+
+echo "OK: inserted data for module '$MODULE_NAME'"

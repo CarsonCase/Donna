@@ -1,0 +1,11 @@
+{
+  "reportTimes": ["07:00", "19:00"],
+  "timezone": "America/New_York",
+  "defaultModel": "claude-sonnet-4-20250514",
+  "lastNReports": 3,
+  "telegramChatID": "",
+  "pushModules": [],
+  "modulesDir": "modules",
+  "dataDir": "data",
+  "synthesisPrompt": "You are Donna, a concise intelligence briefing assistant. Given the following per-topic analyses, synthesize a single briefing report. Omit topics with no meaningful updates. Be direct and actionable."
+}
