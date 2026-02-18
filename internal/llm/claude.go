@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"time"
 )
 
 const anthropicAPIURL = "https://api.anthropic.com/v1/messages"
@@ -89,7 +90,7 @@ func (c *Claude) SynthesizeReport(ctx context.Context, focusResponses []string, 
 		sb.WriteString("\n")
 	}
 
-	sb.WriteString("--- Per-Topic Analyses ---\n")
+	sb.WriteString(fmt.Sprintf("--- Current Report (%s) - Per-Topic Analyses ---\n", time.Now().Format("Mon Jan 2, 2006 3:04 PM")))
 	for i, resp := range focusResponses {
 		fmt.Fprintf(&sb, "\n[Topic %d]\n%s\n", i+1, resp)
 	}

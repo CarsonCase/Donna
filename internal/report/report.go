@@ -110,7 +110,8 @@ func (g *Generator) Generate(ctx context.Context) (string, string, error) {
 
 	var prevReportTexts []string
 	for _, r := range prevReports {
-		prevReportTexts = append(prevReportTexts, r.ReportMD)
+		header := fmt.Sprintf("[Report from %s]\n", r.Timestamp.Format("Mon Jan 2, 2006 3:04 PM"))
+		prevReportTexts = append(prevReportTexts, header+r.ReportMD)
 	}
 
 	// Synthesize final report
