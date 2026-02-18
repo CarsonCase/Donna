@@ -339,7 +339,7 @@ func (b *Bot) cmdForceReport() string {
 		}
 
 		timestamp := time.Now().Format("2006-01-02_15-04")
-		filename := fmt.Sprintf("donna_report_%s.md", timestamp)
+		filename := fmt.Sprintf("donna_report_%s.txt", timestamp)
 
 		if err := b.SendDocument(filename, []byte(reportMD), "Donna Report"); err != nil {
 			log.Printf("[telegram] error sending report: %v", err)
@@ -361,7 +361,7 @@ func (b *Bot) cmdRawReport() {
 	}
 
 	timestamp := time.Now().Format("2006-01-02_15-04")
-	filename := fmt.Sprintf("donna_raw_%s.md", timestamp)
+	filename := fmt.Sprintf("donna_raw_%s.txt", timestamp)
 
 	if err := b.SendDocument(filename, []byte(raw), "Raw Report Data"); err != nil {
 		log.Printf("[telegram] error sending raw report: %v", err)
@@ -404,7 +404,7 @@ func (b *Bot) GenerateAndSend() {
 	}
 
 	timestamp := time.Now().Format("2006-01-02_15-04")
-	filename := fmt.Sprintf("donna_report_%s.md", timestamp)
+	filename := fmt.Sprintf("donna_report_%s.txt", timestamp)
 
 	if err := b.SendDocument(filename, []byte(reportMD), "Donna Report"); err != nil {
 		log.Printf("[telegram] error sending scheduled report: %v", err)

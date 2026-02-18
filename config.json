@@ -3,7 +3,7 @@
   "timezone": "America/New_York",
   "defaultModel": "claude-sonnet-4-20250514",
   "lastNReports": 3,
-  "telegramChatID": "",
+  "telegramChatID": "1194255203",
   "pushModules": [],
   "modulesDir": "modules",
   "dataDir": "data",

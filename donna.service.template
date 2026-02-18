@@ -4,8 +4,9 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/opt/donna
-ExecStart=/opt/donna/donna
+User=${VPS_USER}
+WorkingDirectory=${VPS_PATH}
+ExecStart=${VPS_PATH}/donna
 Restart=on-failure
 RestartSec=5
 
